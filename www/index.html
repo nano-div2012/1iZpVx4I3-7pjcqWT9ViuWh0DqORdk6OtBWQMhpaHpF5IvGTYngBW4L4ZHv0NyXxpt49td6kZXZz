@@ -1,11 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Keyboard Rizky - com.keyboard.rizky.id</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;height:100dvh;overflow:hidden}
+body{background:#000;color:#fff;font-family:Arial;display:flex;flex-direction:column}
+#rotate{position:fixed;inset:0;background:#000;z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center}
+@media(orientation:portrait){#rotate{display:flex}#main{display:none}}@media(orientation:landscape){#rotate{display:none}#main{display:flex}}
+#main{flex:1;display:flex;flex-direction:column;padding:4px;gap:3px;min-height:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:12px;color:#ccc;height:26px;flex-shrink:0}
+.top .kanan{display:flex;gap:8px;align-items:center}
+#btnBuku{background:#1a1a1a;border:1px solid #333;border-radius:8px;width:32px;height:26px;font-size:18px;cursor:pointer;line-height:1}
+#btnBuku:active{background:#fff}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.show{display:flex}
+.kotak{background:#111;border:1px solid #333;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+.kotak h2{font-size:18px;margin-bottom:8px}
+.kotak h3{font-size:14px;color:#ffcc00;margin:14px 0 6px}
+.kotak p,.kotak li{font-size:13px;line-height:1.6;color:#ddd}
+.kotak ol{padding-left:18px}
+.kotak code{background:#000;border:1px solid #333;padding:2px 6px;border-radius:6px;color:#00ff88;font-size:12px}
+.kotak .tutup{width:100%;margin-top:14px;background:#fff;color:#000;border:0;border-radius:10px;padding:10px;font-weight:900;font-size:14px}
+.bar{display:flex;gap:5px;height:30px;flex-shrink:0}.bar input{flex:1;background:#111;border:1px solid #2a2a2a;border-radius:7px;color:#fff;padding:0 8px;outline:none;font-size:12px}.bar button{background:#111;border:1px solid #333;color:#fff;border-radius:7px;padding:0 10px;font-weight:700;font-size:12px}
+.status{background:#0a0a0a;border:1px solid #222;border-radius:7px;padding:4px 8px;font-size:12px;color:#888;text-align:center;flex-shrink:0}
+.status b{color:#00ff88}.status b.gagal{color:#ff4444}
+.vol{display:flex;gap:5px;height:36px;flex-shrink:0}
+.vol button{flex:1;background:#151515;border:1px solid #262626;border-radius:7px;color:#fff;font-size:15px;font-weight:900;touch-action:manipulation}
+.vol button:active{background:#333;transform:scale(.92)}
+.vol .big{flex:2;font-size:17px}
+.kb{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}.row{display:flex;gap:3px;flex:1;min-height:0}
+.k{flex:1;background:#151515;border:1px solid #262626;border-radius:4px;color:#fff;font-size:15px;min-height:0;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.k.hit{background:#fff!important;color:#000!important;transform:scale(.92)}
+.k.active{background:#fff!important;color:#000!important}
+.k.w15{flex:1.5}.k.w2{flex:2}.k.w5{flex:5}
+.dev{text-align:center;font-size:11px;color:#888;padding:2px 0}.dev b{color:#fff}.dev span{color:#ffcc00}
+</style>
+<script type="importmap">
+{"imports":{
+"@yume-chan/adb":"https://cdn.jsdelivr.net/npm/@yume-chan/adb@2.0.0/+esm",
+"@yume-chan/adb-daemon":"https://cdn.jsdelivr.net/npm/@yume-chan/adb-daemon@2.0.0/+esm",
+"@yume-chan/adb-daemon-webusb":"https://cdn.jsdelivr.net/npm/@yume-chan/adb-daemon-webusb@2.0.0/+esm",
+"@yume-chan/adb-daemon-websocket":"https://cdn.jsdelivr.net/npm/@yume-chan/adb-daemon-websocket@2.0.0/+esm",
+"@yume-chan/event":"https://cdn.jsdelivr.net/npm/@yume-chan/event@2.0.0/+esm",
+"@yume-chan/stream-extra":"https://cdn.jsdelivr.net/npm/@yume-chan/stream-extra@2.0.0/+esm",
+"@yume-chan/struct":"https://cdn.jsdelivr.net/npm/@yume-chan/struct@2.0.0/+esm"
+}}
+</script>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<div id="rotate"><div style="font-size:50px">📱</div><h2>Putar ke Landscape dulu</h2><p style="color:#888;font-size:12px">DEVELOPER BUATAN RIZKY<br>MASIH TAHAP PERKEMBANGAN</p></div>
+
+<!-- MODAL BUKU - LANGKAH PASANG -->
+<div id="modal"><div class="kotak">
+<h2>📖 Cara Pasang Keyboard Rizky</h2>
+<p style="color:#888">Paket: <b style="color:#fff">com.keyboard.rizky.id</b> | 1 File HTML + Library ADB</p>
+
+<h3>1. Di TV / STB Android</h3>
+<ol>
+<li>Buka <b>Settings > Tentang / About > Klik 7x Build Number</b> sampai jadi Developer</li>
+<li>Balik ke <b>Settings > Developer Options</b></li>
+<li>Aktifin <b>USB Debugging</b> = ON</li>
+<li>Aktifin <b>Debugging Nirkabel / Wireless Debugging</b> = ON</li>
+<li>Catat IP TV-nya, contoh <code>192.168.1.98</code></li>
+<li>HP sama TV <b>harus 1 WiFi yang sama</b></li>
+</ol>
+
+<h3>2. Di HP Lu</h3>
+<ol>
+<li>Jangan buka dari ZArchiver <code>content://</code></li>
+<li>Buka file ini lewat <b>Chrome</b></li>
+<li>HP harus ada internet, soalnya library ADB di-load dari CDN</li>
+<li>Putar HP ke <b>Landscape</b></li>
+</ol>
+
+<h3>3. CONNECT</h3>
+<ol>
+<li>Isi IP TV di atas, contoh <code>192.168.1.98</code></li>
+<li>Pencet <b>CONNECT</b></li>
+<li>Kalau muncul popup WebUSB, pilih TV lu</li>
+<li>Di TV pencet <b>Allow / Izinkan</b> kalau ada popup debugging</li>
+<li>Kalau status jadi <b style="color:#00ff88">CONNECTED - LIBRARY ADB</b> berarti berhasil</li>
+</ol>
+
+<h3>4. Coba Tombol</h3>
+<ol>
+<li>Pencet <b>VOL +</b> - volume TV harus naik</li>
+<li>Pencet <b>VOL - / MUTE / CH + / POWER</b></li>
+<li>Buat buka website: isi di kolom bawah, contoh <code>youtube.com</code> terus pencet <b>KIRIM</b></li>
+</ol>
+
+<h3>5. Kalau GAGAL CONNECT</h3>
+<ol>
+<li>Cek WiFi HP & TV sama atau nggak</li>
+<li>Matikan - hidupkan lagi Debugging Nirkabel di TV</li>
+<li>Cek IP-nya berubah atau nggak di TV</li>
+<li>Ulangi CONNECT, Allow lagi di TV</li>
+</ol>
+<p style="margin-top:10px;color:#ffcc00">⚠️ Suara <b>hah</b> cuma bunyi klik di HP, bukan dari TV. Yang penting volume TV-nya naik.</p>
+<button class="tutup" onclick="document.getElementById('modal').classList.remove('show')">TUTUP ✕</button>
+</div></div>
+
+<div id="main">
+<div class="top"><div>English US</div><div class="kanan"><span>Makro &nbsp; Mouse</span><button id="btnBuku" title="Cara Pasang">📖</button></div></div>
+<div class="bar"><input id="ip" placeholder="Masukkan IP STB / TV Android" value="192.168.1.98"><button id="btnConnect">CONNECT</button></div>
+<div class="bar"><input id="t" placeholder="Masukkan website nya"><button id="btnKirim">KIRIM</button></div>
+<div class="status" id="status">BELUM CONNECT - MASUKKAN DULU IP NYA - PENCET 📖 DI KANAN ATAS BUAT CARA PASANG</div>
+<div class="vol"><button id="volMin">VOL -</button><button id="volMute">MUTE</button><button class="big" id="volPlus">VOL +</button><button id="chMin">CH -</button><button id="chPlus">CH +</button><button id="btnPower">POWER</button></div>
+<div class="kb" id="kb"></div>
+<div class="dev">DEVELOPER <b>BUATAN RIZKY</b> - <span>MASIH TAHAP PERKEMBANGAN</span> ⚠️</div>
+</div>
+
+<script type="text/python" id="python-code">
+# PYTHON DI DALAM 1 FILE HTML INI - com.keyboard.rizky.id
+# K = {"Esc":111,"Enter":23,"Up":19,"Down":20,"Left":21,"Right":22,"VOL+":24,"VOL-":25,"MUTE":164,"POWER":26,"CH+":166,"CH-":167}
+# def get_keycode(nama): return K.get(nama, 0)
+</script>
+
+<script type="module">
+import { Adb } from "@yume-chan/adb";
+import { AdbDaemonTransport } from "@yume-chan/adb-daemon";
+import { AdbDaemonWebUsbDeviceManager } from "@yume-chan/adb-daemon-webusb";
+import { AdbDaemonWebSocketClient } from "@yume-chan/adb-daemon-websocket";
+let adb=null,transport=null,connectedIp="";
+const K={"Esc":111,"F1":131,"F2":132,"F3":133,"F4":134,"F5":135,"F6":136,"F7":137,"F8":138,"F9":139,"F10":140,"F11":141,"F12":142,"Del":112,"`":68,"1":8,"2":9,"3":10,"4":11,"5":12,"6":13,"7":14,"8":15,"9":16,"0":7,"-":69,"=":70,"Back":67,"Tab":61,"q":45,"w":51,"e":33,"r":46,"t":48,"y":53,"u":49,"i":37,"o":43,"p":44,"[":71,"]":72,"a":29,"s":47,"d":32,"f":34,"g":35,"h":36,"j":38,"k":39,"l":40,";":74,"'":75,"\\":73,"z":54,"x":52,"c":31,"v":50,"b":30,"n":42,"m":41,",":55,".":56,"/":76,"Caps":115,"Enter":23,"Shift":59,"Ctrl":113,"Win":3,"Alt":57,"AltGr":57,"Space":62,"Up":19,"Down":20,"Left":21,"Right":22,"VOL+":24,"VOL-":25,"MUTE":164,"POWER":26,"CH+":166,"CH-":167};
+const UP="↑",DOWN="↓",LEFT="←",RIGHT="→";
+const W={"Tab":"w15","Caps":"w15","Shift":"w15","Back":"w2","Enter":"w2","Space":"w5","Ctrl":"w15","Win":"w15","Alt":"w15"};
+const L={"Back":LEFT,"Up":UP,"Down":DOWN,"Left":LEFT,"Right":RIGHT,"|":"\\"};
+const R=[["Esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","Del"],["`","1","2","3","4","5","6","7","8","9","0","-","=","Back"],["Tab","q","w","e","r","t","y","u","i","o","p","[","]"],["Caps","a","s","d","f","g","h","j","k","l",";","'","\\"],["Shift","|","z","x","c","v","b","n","m","Up",",",".","/","Shift"],["Ctrl","Win","Alt","Space","AltGr","Left","Down","Right","Enter"]];
+document.getElementById('kb').innerHTML=R.map(r=>'<div class="row">'+r.map(x=>'<button class="k '+(W[x]||'')+'" data-k="'+x.replace("'","&#39;")+'">'+(L[x]||x)+'</button>').join('')+'</div>').join('');
+document.querySelectorAll('.k').forEach(btn=>{let fn=(e)=>{e.preventDefault();press(btn.dataset.k,btn)};btn.addEventListener('click',fn);btn.addEventListener('touchstart',fn,{passive:false})});
+let shift=false,caps=false,lastClick=0,audioCtx=null;
+function playClick(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let t=audioCtx.currentTime;let len=audioCtx.sampleRate*0.08,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);let src=audioCtx.createBufferSource();src.buffer=buf;let f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();f.type='bandpass';f.frequency.value=1800+Math.random()*600;f.Q.value=1.2;g.gain.value=0.9;src.connect(f);f.connect(g);g.connect(audioCtx.destination);src.start(t);if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+function anim(el){if(!el)return;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),90);}
+function setStatus(h){document.getElementById('status').innerHTML=h;}
+document.getElementById('btnBuku').addEventListener('click',()=>{playClick();document.getElementById('modal').classList.add('show');});
+document.getElementById('modal').addEventListener('click',(e)=>{if(e.target.id==='modal')e.target.classList.remove('show');});
+async function conn(){
+  playClick();
+  let ip=document.getElementById('ip').value.trim();
+  if(!ip){alert('MASUKKAN DULU IP NYA');return;}
+  connectedIp=ip; setStatus('CONNECTING '+ip+' LEWAT LIBRARY...');
+  try{
+    let socket;
+    try{ socket=await AdbDaemonWebSocketClient.connect("ws://"+ip+":5555"); }
+    catch(e){
+      const manager=AdbDaemonWebUsbDeviceManager.BROWSER;
+      const device=await manager.requestDevice();
+      const connection=await device.connect();
+      socket=connection;
+    }
+    transport=await AdbDaemonTransport.authenticate({serial:ip,connection:socket,credentials:()=>Promise.resolve(undefined)});
+    adb=new Adb(transport);
+    setStatus('<b>CONNECTED '+ip+' - LIBRARY ADB</b>');
+  }catch(e){ setStatus('<b class="gagal">GAGAL CONNECT '+ip+' : '+e.message+'</b><br>PENCET 📖 DI KANAN ATAS, IKUTIN LANGKAH 1-5'); }
+}
+async function shell(cmd){ if(!adb) throw new Error('BELUM CONNECT'); const s=await adb.createSocket("shell:"+cmd); await s.readAll(); s.close(); }
+async function sendKey(k){ await shell("input keyevent "+(K[k]||0)); }
+function vol(k,el){ anim(el); playClick(); if(!adb){alert('CONNECT DULU - PENCET 📖 BUAT CARA PASANG');return;} sendKey(k).catch(e=>setStatus('<b class="gagal">GAGAL KIRIM '+k+' : '+e.message+'</b>')); }
+document.getElementById('btnConnect').addEventListener('click', conn);
+document.getElementById('btnKirim').addEventListener('click', sendText);
+document.getElementById('volPlus').addEventListener('click',(e)=>vol('VOL+',e.target));
+document.getElementById('volMin').addEventListener('click',(e)=>vol('VOL-',e.target));
+document.getElementById('volMute').addEventListener('click',(e)=>vol('MUTE',e.target));
+document.getElementById('chPlus').addEventListener('click',(e)=>vol('CH+',e.target));
+document.getElementById('chMin').addEventListener('click',(e)=>vol('CH-',e.target));
+document.getElementById('btnPower').addEventListener('click',(e)=>vol('POWER',e.target));
+function press(k,el){ let now=Date.now(); if(now-lastClick<200) return; lastClick=now; anim(el); playClick(); if(k==='Shift'){shift=!shift;el.classList.toggle('active',shift);return;} if(k==='Caps'){caps=!caps;el.classList.toggle('active',caps);return;} if(!adb){alert('CONNECT DULU - PENCET 📖 BUAT CARA PASANG');return;} sendKey(k).catch(e=>setStatus('<b class="gagal">GAGAL: '+e.message+'</b>')); if(shift){shift=false;document.querySelectorAll('.k').forEach(e=>e.classList.remove('active'));} }
+async function sendText(){ playClick(); let v=document.getElementById('t').value.trim(); if(!v){alert('MASUKKAN WEBSITE NYA DULU');return;} if(!adb){alert('CONNECT DULU - PENCET 📖 BUAT CARA PASANG');return;} document.getElementById('t').value=''; try{ if(v.includes('.')){ let url=v.startsWith('http')?v:'https://'+v; setStatus('MEMBUKA WEBSITE: <b>'+url+'</b> DI TV'); await shell("am start -a android.intent.action.VIEW -d "+url); } else { await shell("input text "+v.replace(/ /g,"%s")); } }catch(e){ setStatus('<b class="gagal">GAGAL KIRIM: '+e.message+'</b>'); } }
+</script>
 </body>
 </html>

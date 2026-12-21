@@ -1,6 +1,9 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
-  "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "appName": "Keyboard premium",
+  "packageName": "com.keyboard.rizky.id",
+  "orientation": "landscape",
+  "permissions": [
+    "location",
+    "wake_lock"
+  ]
 }
